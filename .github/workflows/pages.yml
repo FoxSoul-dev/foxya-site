@@ -36,12 +36,11 @@ jobs:
             return response;
           }
           const {version:v,size,sha256,signature}=await (await get(base+'update.json')).json();
-          assert(/^d+.d+.d+$/.test(v) && typeof v==='string');
+          assert(/^[0-9]+[.][0-9]+[.][0-9]+$/.test(v) && typeof v==='string');
           assert(Number.isSafeInteger(size) && size>0 && size<500000000);
           assert(/^[a-f0-9]{64}$/.test(sha256));
           const n=Buffer.from('uvxWwKcMRhuL9samWEcQqMOwZs8gorSvPlNZuTa7sHBUnqNMWjw1Q991UZZHz/Vg6JLNqHiI713+82xjKQVafHpWHuLrBH3JtAnLK0/p0byxlJdRK4wXZ8Nxrn5qBN+u8vJ5I/HiQEuHeERf7qcXEgv5vibeVVxRK/FmiuNQ1LMyrXMp4yhdn+V7TUGuTODo9RN+8HiTxP46GTHhU86tRms/j4rmnWnxDbanIR+IdZADRqFMWbtIWdpfIz1rPfflsjeFKbGsSHHhfGOeCTFBqTOhcjp5D1bYsdykbYo8xw2Nol1y+xM6SCsqevGkM6+c/DezYZFoLZMqf2zYQPywimt4iamnWCblsLmxEiQSpmpmToqcoX+1vpHjaCY3GXlwv3FnJ8wShHhVH49hAaITkE6KhLJAppmgeIsdFy6ANaHnVtOz6ReKGOE8xMGacO2G9y6VW/tHnSlE1vEcl0/LVy6LW4c8jUa6RlPFCJbec2cyiuDFH0RAwH5ahGQ/GAY9','base64').toString('base64url');
-          const data=Buffer.from(['foxya-win-x64',v,size,sha256].join('
-'));
+          const data=Buffer.from(['foxya-win-x64',v,size,sha256].join(String.fromCharCode(10)));
           assert(verify('sha256',data,{key:{kty:'RSA',n,e:'AQAB'},format:'jwk'},Buffer.from(signature,'base64')));
           const file='FoxyaSetup-'+v+'.exe';
           const html=readFileSync('index.html','utf8')
@@ -63,8 +62,7 @@ jobs:
           assert.equal(hash.digest('hex'),sha256);
           mkdirSync('public',{recursive:true});
           writeFileSync('public/index.html',html);
-          appendFileSync(process.env.GITHUB_OUTPUT,'publish=yes
-');
+          appendFileSync(process.env.GITHUB_OUTPUT,'publish=yes'+String.fromCharCode(10));
           JS
         id: release
       - uses: actions/upload-pages-artifact@v3
