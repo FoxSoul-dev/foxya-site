@@ -12,7 +12,7 @@
 <header><div><small>БРАУЗЕР ДЛЯ WINDOWS</small><h1>Foxya</h1>
 <p>Закрепите любимые сайты и открывайте ссылки из других приложений в том же окне.</p>
 <a id="dl" href="https://upd.topservicenn.ru/foxya/FoxyaSetup-1.3.0.exe">↓　Скачать для Windows</a>
-<aside>Версия 1.3.0　·　EXE　·　25,5 МБ</aside></div>
+<aside aria-live="polite">Версия 1.3.0　·　EXE　·　25,5 МБ</aside></div>
 <svg viewBox="0 0 500 460" role="img" aria-label="Лиса на фоне фиолетовой планеты">
 <defs><linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#b39dff"/><stop offset=".52" stop-color="#7042ed"/><stop offset="1" stop-color="#25155e"/></linearGradient><linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#ffce88"/><stop offset="1" stop-color="#fa542e"/></linearGradient></defs>
 <circle cx="250" cy="230" r="205" fill="url(#sky)"/>
@@ -26,9 +26,39 @@
 <article><b>02</b><h3>Ссылки из приложений</h3><p>Выберите Foxya браузером по умолчанию в Windows. Ссылка из письма или чата откроется в уже запущенном браузере.</p></article>
 <article><b>03</b><h3>Встроенный VPN</h3><p>Управляйте подключением с панели браузера. Если VPN включён, Foxya дождётся соединения перед загрузкой сайтов.</p></article></section>
 <h2 id="help">Установка и помощь</h2>
-<details open><summary>Как установить Foxya?</summary><p>Скачайте FoxyaSetup-1.3.0.exe, запустите файл и следуйте подсказкам установщика. Для отображения страниц Foxya использует Microsoft Edge WebView2.</p></details>
-<details><summary>Как проверить файл версии 1.3.0?</summary><p>В папке загрузки откройте PowerShell и выполните <code>Get-FileHash .\FoxyaSetup-1.3.0.exe</code>. Сравните результат с SHA-256 этой версии.</p><code>72b1a6b3c25064e72ce846504e0b63c6cfcdaebbf1a3ef39a5347dc687d36309</code></details>
-<details><summary>Что изменилось?</summary><p>В версии 1.1.1 появились закрепление вкладок и передача внешних ссылок в открытый экземпляр Foxya. Обе функции доступны в версии 1.3.0.</p></details>
-<details><summary>Конфиденциальность сайта</summary><p>На этой странице нет форм и скриптов аналитики. Сайт размещён на GitHub Pages. При скачивании браузер обращается к серверу upd.topservicenn.ru. Оба сервера получают сетевые данные запроса, включая IP-адрес. Это описание относится только к сайту.</p></details>
+<details open><summary>Как установить Foxya?</summary><p>Скачайте <span id="filename">FoxyaSetup-1.3.0.exe</span>, запустите файл и следуйте подсказкам установщика. Для отображения страниц Foxya использует Microsoft Edge WebView2.</p></details>
+<details><summary>Как проверить файл версии <span id="version">1.3.0</span>?</summary><p>В папке загрузки откройте PowerShell и выполните <code id="command">Get-FileHash .\FoxyaSetup-1.3.0.exe</code>. Сравните результат с SHA-256 этой версии.</p><code id="hash">72b1a6b3c25064e72ce846504e0b63c6cfcdaebbf1a3ef39a5347dc687d36309</code></details>
+<details><summary>Что изменилось?</summary><p>В версии 1.1.1 появились закрепление вкладок и передача внешних ссылок в открытый экземпляр Foxya. Обе функции доступны и сейчас.</p></details>
+<details><summary>Конфиденциальность сайта</summary><p>На этой странице нет форм и скриптов аналитики. Сайт размещён на GitHub Pages. При открытии страницы и скачивании браузер обращается к серверу upd.topservicenn.ru. Оба сервера получают сетевые данные запроса, включая IP-адрес. Это описание относится только к сайту.</p></details>
 <footer>Foxya Browser · FoxSoul-dev<a href="https://github.com/FoxSoul-dev/foxya-site/issues">Сообщить об ошибке ↗</a><a href="#">Наверх ↑</a></footer>
+<script>
+const base='https://upd.topservicenn.ru/foxya/';
+const el=id=>document.getElementById(id);
+const info=document.querySelector('aside');
+
+async function latest(){
+  const response=await fetch(base+'update.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)});
+  if(!response.ok) throw Error('HTTP '+response.status);
+  const {version,size,sha256,signature}=await response.json();
+  if(typeof version!=='string'||!/^\d+\.\d+\.\d+$/.test(version)||!Number.isSafeInteger(size)||size<=0||typeof sha256!=='string'||!/^[a-f0-9]{64}$/.test(sha256)) throw Error('Invalid manifest');
+  const algorithm={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+  const key=await crypto.subtle.importKey('jwk',{kty:'RSA',e:'AQAB',n:'uvxWwKcMRhuL9samWEcQqMOwZs8gorSvPlNZuTa7sHBUnqNMWjw1Q991UZZHz_Vg6JLNqHiI713-82xjKQVafHpWHuLrBH3JtAnLK0_p0byxlJdRK4wXZ8Nxrn5qBN-u8vJ5I_HiQEuHeERf7qcXEgv5vibeVVxRK_FmiuNQ1LMyrXMp4yhdn-V7TUGuTODo9RN-8HiTxP46GTHhU86tRms_j4rmnWnxDbanIR-IdZADRqFMWbtIWdpfIz1rPfflsjeFKbGsSHHhfGOeCTFBqTOhcjp5D1bYsdykbYo8xw2Nol1y-xM6SCsqevGkM6-c_DezYZFoLZMqf2zYQPywimt4iamnWCblsLmxEiQSpmpmToqcoX-1vpHjaCY3GXlwv3FnJ8wShHhVH49hAaITkE6KhLJAppmgeIsdFy6ANaHnVtOz6ReKGOE8xMGacO2G9y6VW_tHnSlE1vEcl0_LVy6LW4c8jUa6RlPFCJbec2cyiuDFH0RAwH5ahGQ_GAY9'},algorithm,false,['verify']);
+  const data=new TextEncoder().encode(['foxya-win-x64',version,size,sha256].join('\n'));
+  const sig=Uint8Array.from(atob(signature),c=>c.charCodeAt(0));
+  if(!await crypto.subtle.verify(algorithm,key,sig,data)) throw Error('Invalid signature');
+  const name='FoxyaSetup-'+version+'.exe';
+  el('dl').href=base+name;
+  el('filename').textContent=name;
+  el('version').textContent=version;
+  el('command').textContent='Get-FileHash .\\'+name;
+  el('hash').textContent=sha256;
+  info.textContent='Версия '+version+'　·　EXE　·　'+(size/1e6).toFixed(1).replace('.',',')+' МБ';
+}
+function refresh(){
+  latest().catch(()=>{info.textContent=info.textContent.split(' — ')[0]+' — не удалось проверить обновления'});
+}
+refresh();
+addEventListener('pageshow',event=>{if(event.persisted) refresh()});
+</script>
 </html>
+
