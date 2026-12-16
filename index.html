@@ -1,36 +1,145 @@
 <!doctype html>
 <html lang="ru">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Foxya Browser — браузер для Windows</title>
-<meta name="description" content="Скачать Foxya для Windows. Закреплённые вкладки, встроенный VPN и открытие ссылок в текущем окне.">
-<style>
-*{box-sizing:border-box}body{margin:auto;padding:0 6%;max-width:1380px;color:#faf8ff;background:#100f19;font:17px/1.6 'Segoe UI',sans-serif}nav,footer{display:flex;align-items:center;gap:4vw;padding:26px 0;font-size:15px}strong{margin-right:auto;font-size:25px;letter-spacing:-1px}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}a:hover{color:#ffb792}header,section{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:4%;padding:6% 0 8%}h1{font-size:clamp(72px,10vw,148px);letter-spacing:-.08em;line-height:1;margin:14px 0 30px}h2{font-size:32px;letter-spacing:-1px}p,footer{color:#bdb9cf}header p{font-size:clamp(19px,2vw,25px);max-width:440px;margin-bottom:36px}small,b{color:#ffb38b;letter-spacing:.1em;font-size:13px}svg{width:100%;overflow:visible}#dl{display:inline-block;padding:16px 26px;background:#ffb48e;color:#211416;border-radius:16px;text-decoration:none;font-weight:bold}#dl:hover{background:#ffcfb2}aside{font-size:14px;margin:12px 0;color:#bdb9cf}section{grid-template-columns:repeat(3,1fr);align-items:start;border-top:1px solid #393648;padding:44px 0}h3{margin:8px 0;font-size:22px}details,footer{border-top:1px solid #393648;padding:22px 0}summary{cursor:pointer;font-weight:600}code{overflow-wrap:anywhere;color:#d4c7ff}footer{margin-top:50px;justify-content:space-between}
-@media(max-width:720px){header,section{grid-template-columns:1fr;gap:20px}svg{max-width:370px;margin:auto}nav a:first-of-type{display:none}header{padding-top:36px}footer{flex-wrap:wrap}}
-</style>
-<nav><strong>Foxya<span style="color:#ffab80">.</span></strong><a href="#features">Возможности</a><a href="#help">Установка</a><a href="https://github.com/FoxSoul-dev/foxya-site/issues">Поддержка ↗</a></nav>
-<header><div><small>БРАУЗЕР ДЛЯ WINDOWS</small><h1>Foxya</h1>
-<p>Закрепите любимые сайты и открывайте ссылки из других приложений в том же окне.</p>
-<a id="dl" href="https://upd.topservicenn.ru/foxya/FoxyaSetup-1.3.0.exe">↓　Скачать для Windows</a>
-<aside aria-live="polite">Версия 1.3.0　·　EXE　·　25,5 МБ</aside></div>
-<svg viewBox="0 0 500 460" role="img" aria-label="Лиса на фоне фиолетовой планеты">
-<defs><linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#b39dff"/><stop offset=".52" stop-color="#7042ed"/><stop offset="1" stop-color="#25155e"/></linearGradient><linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#ffce88"/><stop offset="1" stop-color="#fa542e"/></linearGradient></defs>
-<circle cx="250" cy="230" r="205" fill="url(#sky)"/>
-<g fill="none" stroke="#d4c6ff" opacity=".6" transform="rotate(-24 250 230)"><ellipse cx="250" cy="230" rx="265" ry="80"/><ellipse cx="250" cy="230" rx="243" ry="153"/></g>
-<path fill="#ffb086" d="M37 99l5 18 18 5-18 5-5 18-5-18-18-5 18-5M425 342l7 25 25 7-25 7-7 25-7-25-25-7 25-7"/>
-<g transform="rotate(8 250 230)"><path fill="url(#fur)" d="M250 386L70 258 115 214 94 64Q168 92 213 155Q250 146 287 155Q332 92 406 64L385 214 430 258Z"/>
-<path fill="#6a2544" d="M130 118L146 204 187 166ZM370 118L354 204 313 166Z"/>
-<path fill="#fff1d8" d="M70 258Q184 223 250 342Q316 223 430 258L250 386Z"/>
-<path fill="#21152f" d="M157 224L209 248Q180 268 157 224M343 224L291 248Q320 268 343 224M224 333Q250 325 276 333Q250 380 224 333"/></g></svg></header>
-<section id="features"><article><b>01</b><h3>Закреплённые вкладки</h3><p>Нажмите правой кнопкой на вкладку и закрепите её. После перезапуска Foxya она останется под рукой.</p></article>
-<article><b>02</b><h3>Ссылки из приложений</h3><p>Выберите Foxya браузером по умолчанию в Windows. Ссылка из письма или чата откроется в уже запущенном браузере.</p></article>
-<article><b>03</b><h3>Встроенный VPN</h3><p>Управляйте подключением с панели браузера. Если VPN включён, Foxya дождётся соединения перед загрузкой сайтов.</p></article></section>
-<h2 id="help">Установка и помощь</h2>
-<details open><summary>Как установить Foxya?</summary><p>Скачайте <span id="filename">FoxyaSetup-1.3.0.exe</span>, запустите файл и следуйте подсказкам установщика. Для отображения страниц Foxya использует Microsoft Edge WebView2.</p></details>
-<details><summary>Как проверить файл версии <span id="version">1.3.0</span>?</summary><p>В папке загрузки откройте PowerShell и выполните <code id="command">Get-FileHash .\FoxyaSetup-1.3.0.exe</code>. Сравните результат с SHA-256 этой версии.</p><code id="hash">72b1a6b3c25064e72ce846504e0b63c6cfcdaebbf1a3ef39a5347dc687d36309</code></details>
-<details><summary>Что изменилось?</summary><p>В версии 1.1.1 появились закрепление вкладок и передача внешних ссылок в открытый экземпляр Foxya. Обе функции доступны и сейчас.</p></details>
-<details><summary>Конфиденциальность сайта</summary><p>На этой странице нет форм и скриптов аналитики. Сайт размещён на GitHub Pages. При открытии страницы и скачивании браузер обращается к серверу upd.topservicenn.ru. Оба сервера получают сетевые данные запроса, включая IP-адрес. Это описание относится только к сайту.</p></details>
-<footer>Foxya Browser · FoxSoul-dev<a href="https://github.com/FoxSoul-dev/foxya-site/issues">Сообщить об ошибке ↗</a><a href="#">Наверх ↑</a></footer>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d061e">
+<title>Foxya Browser — скачать браузер для Windows</title>
+<meta name="description" content="Браузер Foxya для Windows. Открывайте два сайта рядом, подключайте свою VPN-подписку и переносите вкладки между компьютерами.">
+<link rel="icon" href="foxya.png" type="image/png">
+<link rel="preload" as="image" href="night.webp">
+<link rel="stylesheet" href="neon.css">
+<script defer src="fox.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="tabs" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 4v16"/></symbol>
+<symbol id="sync" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6m6 4a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m5 21 10-11 7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="bar wrap">
+<a href="#top" class="brand"><img src="foxya.png" width="44" height="44" alt="">Foxya</a>
+<nav id="nav" aria-label="Основная навигация">
+<details><summary>Браузер <svg><use href="#chev"/></svg></summary><div class="fly">
+<a href="#preview">Новая вкладка</a><a href="#install">Установка и перенос</a><a href="#check">Проверить установщик</a>
+</div></details>
+<details><summary>Возможности <svg><use href="#chev"/></svg></summary><div class="fly">
+<a href="#split">Два сайта рядом</a><a href="#vpn">Встроенный VPN</a><a href="#sync-id">Foxya ID</a></div></details>
+<a href="#help">Вопросы</a>
+<a href="https://github.com/FoxSoul-dev/foxya-site/issues">Поддержка <svg><use href="#out"/></svg></a>
+</nav>
+<div class="tools">
+<button id="motion" type="button" aria-label="Остановить анимацию" title="Остановить анимацию"><svg><use href="#pause"/></svg></button>
+<a class="small-dl" data-dl href="https://upd.topservicenn.ru/foxya/FoxyaSetup-1.4.7.exe">Скачать<span> Foxya</span> <svg><use href="#down"/></svg></a>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></div>
+</header>
+<main>
+<section class="hero">
+<div class="scene"></div><div class="rain"></div>
+<div class="intro">
+<div class="kicker">Браузер для Windows</div>
+<h1 aria-label="Foxya"><svg class="word" viewBox="0 0 637 119" aria-hidden="true">
+<defs>
+<linearGradient id="silver" x2="0%" y2="100%"><stop stop-color="#fff"/><stop offset=".54" stop-color="#faf6ff"/><stop offset="1" stop-color="#cfadff"/></linearGradient>
+<linearGradient id="slash" x2="100%" y2="70%"><stop stop-color="#f8b5ff"/><stop offset=".6" stop-color="#c787ff"/><stop offset="1" stop-color="#9067ff"/></linearGradient>
+<g id="letters" fill-rule="evenodd">
+<path d="M0 0H120L102 25H30V44H96L79 69H30V101L0 114Z"/>
+<path d="M138 0H225L241 17V86L218 109H132L116 93V22ZM156 25L147 34V78L153 84H202L210 76V31L204 25Z"/>
+<path d="M246 0H283L376 109H339Z"/>
+<path d="M375 0H412L435 34L465 0H505L447 70V109H416V70Z"/>
+<path d="M462 109L525 0H561L623 109H587L576 88H522L536 65H564L542 24L496 109Z"/>
+</g></defs>
+<g transform="translate(18 3) skewX(-9)">
+<use href="#letters" fill="#941dff" transform="translate(1 3)"/>
+<use href="#letters" fill="url(#silver)"/>
+<path d="M324 42L363 0H326L306 21ZM299 71L266 109H229L281 50Z" fill="url(#slash)"/>
+</g></svg></h1>
+<p>Открывай два сайта рядом, подключай свой VPN<br class="wide"> и переноси вкладки между компьютерами.</p>
+<a class="cta" id="dl" data-dl href="https://upd.topservicenn.ru/foxya/FoxyaSetup-1.4.7.exe"><svg><use href="#win"/></svg>Скачать для Windows<svg><use href="#down"/></svg></a>
+<aside aria-live="polite">Версия 1.4.7　·　x64　·　25,7 МБ</aside>
+</div>
+<div class="stage" id="preview">
+<i data-perch class="p1"></i>
+<div class="mock">
+<div class="tabrow" aria-hidden="true"><div><img src="foxya.png" width="18" height="18" alt="">Новая вкладка<span>×</span></div><svg><use href="#plus"/></svg><span class="winctl">─　 ▢　 ×</span></div>
+<div class="toolbar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 6M20 4v7h-7"/></svg><div><svg><use href="#shield"/></svg>foxya://home <span>☆</span></div><span class="vpn">VPN</span><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
+<div class="wall">
+<time id="clock"></time><span id="date"></span>
+<div class="walldock">
+<button id="switch"><svg><use href="#pic"/></svg>Сменить фон</button>
+<a id="wallpaper" href="skyline.webp" download="Foxya-City.webp" title="Скачать обои" aria-label="Скачать обои"><svg><use href="#down"/></svg></a>
+</div>
+</div></div></div>
+</section>
+<section class="wrap features" id="features">
+<h2>Что умеет <em>Foxya</em></h2>
+<div class="feature-list">
+<article id="split"><i data-perch class="p2"></i>
+<div class="visual duo" aria-hidden="true"><div class="sheet"><i></i><i></i><i></i><div></div></div><div class="divider"></div><div class="sheet notes"><i></i><i></i><i></i><div><b></b><b></b><b></b><b></b></div></div></div>
+<div class="desc"><h3>Два сайта рядом</h3><p>Смотри лекцию и веди конспект в соседней вкладке. Потяни за разделитель, чтобы отдать больше места видео или заметкам.</p>
+<details><summary>Как разделить окно <svg><use href="#chev"/></svg></summary><p>Нажми <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd>. В списке «Справа от активной страницы» выбери второй сайт. Ширину можно менять от 20 до 80 %.</p></details></div>
+</article>
+<article id="vpn"><i data-perch class="p-vpn"></i>
+<div class="visual protect" aria-hidden="true">
+<svg viewBox="0 0 170 170" class="shield"><defs><linearGradient id="crystal" x2=".8" y2="1"><stop stop-color="#edf6ff"/><stop offset=".33" stop-color="#af7bff"/><stop offset=".64" stop-color="#7340ff"/><stop offset="1" stop-color="#331194"/></linearGradient></defs>
+<path fill="url(#crystal)" stroke="#d4b8ff" d="M85 9 150 35V76Q149 130 85 160Q21 129 20 76V35Z"/>
+<path fill="#410db1" opacity=".52" d="M85 17 141 41V78Q138 126 85 150Z"/>
+<path d="M85 19 141 42V77Q138 126 85 150Q32 125 29 77V42Z" stroke="#f1deff" stroke-width="2" opacity=".75"/><path stroke-width="12" stroke="white" d="m57 81 20 20 38-42"/></svg>
+</div>
+<div class="desc"><h3>Встроенный VPN</h3><p>Добавь свою подписку, сравни задержку серверов и переключай подключение с панели браузера.</p>
+<details><summary>Как настроить VPN <svg><use href="#chev"/></svg></summary><p>Открой <code>foxya://vpn</code>, добавь HTTPS-ссылку на подписку и выбери группу. Нажми «Самый быстрый». Условия и доступные серверы зависят от провайдера.</p></details></div>
+</article>
+<article id="sync-id"><div class="desc"><h3>Foxya ID</h3><p>Начни читать статью дома, а продолжи на рабочем компьютере. Синхронизацию закладок, настроек и вкладок можно включить после входа.</p>
+<details><summary>Как передать вкладку <svg><use href="#chev"/></svg></summary><p>Войди в один аккаунт на обоих компьютерах и включи синхронизацию в <code>foxya://id</code>. Открой обычную вкладку и выбери «Отправить вкладку» рядом с нужным устройством.</p></details></div>
+<div class="visual identity" aria-hidden="true"><i data-perch class="p3"></i><div class="orbit"><img src="foxya.png" width="122" height="122" alt=""><svg><use href="#sync"/></svg></div></div>
+</article>
+</div></section>
+<section class="install" id="install">
+<div class="wrap get">
+<div><h2>Переходи<br> на <em>Foxya</em></h2>
+<p>Перенеси закладки и историю при установке.</p>
+<div class="stand"><i data-perch class="p4"></i><a data-dl class="cta" href="https://upd.topservicenn.ru/foxya/FoxyaSetup-1.4.7.exe"><svg><use href="#win"/></svg>Скачать для Windows<svg><use href="#down"/></svg></a></div>
+</div>
+<ol>
+<li><h3>Скачай установщик</h3><p>Сохрани <b id="filename">FoxyaSetup-1.4.7.exe</b> на компьютере с 64-разрядной Windows.</p></li>
+<li><h3>Выбери данные</h3><p>Запусти файл. Если нужен импорт, отметь перенос закладок и истории и выбери профиль браузера.</p></li>
+<li><h3>Заверши установку</h3><p>Нажми «Установить» или «Установить и перенести». Затем открой Foxya.</p></li>
+</ol></div>
+</section>
+<section class="wrap faq" id="help">
+<div class="help-title"><h2>Вопросы<br> и <em>ответы</em></h2>
+<div class="stand"><i data-perch class="p5"></i><a class="support" href="https://github.com/FoxSoul-dev/foxya-site/issues">Поддержка на GitHub <svg><use href="#out"/></svg></a></div>
+</div>
+<div class="answers">
+<details id="check"><summary>Как проверить установщик?</summary>
+<p>В папке с файлом открой PowerShell и выполни команду</p>
+<button class="copy" data-copy="command" title="Скопировать команду"><code id="command">Get-FileHash .\FoxyaSetup-1.4.7.exe</code><svg><use href="#copy"/></svg></button>
+<p>Сравни результат с SHA-256 версии <span id="version">1.4.7</span>.</p>
+<button class="copy" data-copy="hash" title="Скопировать SHA-256"><code id="hash">6371a9e0af7d386296376cbadd3c87d867d292f7f15bf3bf7acf0297ce07e41d</code><svg><use href="#copy"/></svg></button><div id="copied" role="status"></div>
+</details>
+<details><summary>Нужен ли аккаунт?</summary><p>Можно пользоваться браузером без регистрации. Foxya ID нужен для синхронизации между устройствами. Обмен данными по умолчанию выключен.</p></details>
+<details><summary>Как закрепить нужные вкладки?</summary><p>Нажми правой кнопкой на вкладку и выбери «Закрепить». Она останется под рукой после перезапуска. Если Foxya выбран браузером по умолчанию, ссылки из писем будут открываться в уже запущенном браузере.</p></details>
+<details><summary>Как проверить обновления?</summary><p>Введи <code>foxya://about</code> в адресной строке Foxya. На этой странице показаны версия браузера и доступные обновления.</p></details>
+<details><summary>Что нового в Foxya?</summary><p>В 1.4.5 появились вход в Foxya ID по почте и паролю, аватары и двухфакторная аутентификация. В 1.3.0 добавили синхронизацию, а в 1.2.0 — группы вкладок и разделение окна.</p></details>
+<details id="privacy"><summary>Какие данные получает сайт?</summary><p>На сайте нет аналитики. GitHub Pages отдаёт файлы сайта. При открытии страницы и скачивании браузер обращается к upd.topservicenn.ru. Оба сервера получают сетевые данные запроса, включая IP-адрес. Выбор анимации сохраняется локально. Это описание относится только к сайту.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><img src="foxya.png" width="40" height="40" alt="">Foxya</a>
+<a href="#privacy">Конфиденциальность</a><a href="font-licenses.txt">Лицензии шрифтов</a><a href="#top">Наверх ↑</a></footer>
 <script>
 const base='https://upd.topservicenn.ru/foxya/';
 const el=id=>document.getElementById(id);
@@ -47,18 +156,79 @@ async function latest(){
   const sig=Uint8Array.from(atob(signature),c=>c.charCodeAt(0));
   if(!await crypto.subtle.verify(algorithm,key,sig,data)) throw Error('Invalid signature');
   const name='FoxyaSetup-'+version+'.exe';
-  el('dl').href=base+name;
+  document.querySelectorAll('[data-dl]').forEach(a=>a.href=base+name);
   el('filename').textContent=name;
   el('version').textContent=version;
   el('command').textContent='Get-FileHash .\\'+name;
   el('hash').textContent=sha256;
-  info.textContent='Версия '+version+'　·　EXE　·　'+(size/1e6).toFixed(1).replace('.',',')+' МБ';
+  info.textContent='Версия '+version+'　·　x64　·　'+(size/1e6).toFixed(1).replace('.',',')+' МБ';
 }
 function refresh(){
-  latest().catch(()=>{info.textContent=info.textContent.split(' — ')[0]+' — не удалось проверить обновления'});
+  latest().catch(()=>{info.textContent=info.textContent.split('\n')[0]+'\nНе удалось проверить обновления'});
 }
 refresh();
 addEventListener('pageshow',event=>{if(event.persisted) refresh()});
 </script>
-</html>
-
+<script>
+const menu=el('menu'), nav=el('nav'), groups=[...nav.querySelectorAll('details')];
+function shut(){
+  groups.forEach(d=>d.open=false);
+  menu.setAttribute('aria-expanded','false');
+  nav.classList.remove('open');
+}
+menu.onclick=event=>{
+  const open=nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded',open);
+  if(open && !event.detail) nav.querySelector('summary').focus();
+};
+groups.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)groups.forEach(x=>{if(x!==d)x.open=false})}));
+document.addEventListener('click',e=>{if(!e.target.closest('nav,#menu')||e.target.closest('a'))shut()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('nav,#menu'))shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+  if(nav.classList.contains('open'))menu.focus();else groups.find(d=>d.open)?.querySelector('summary').focus();
+  shut();
+}});
+function fragment(){
+  const target=el(location.hash.slice(1));
+  if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+}
+addEventListener('hashchange',fragment);fragment();
+document.querySelectorAll('a[href="#check"], a[href="#privacy"]').forEach(a=>a.onclick=()=>{el(a.hash.slice(1)).open=true});
+function time(){
+  const d=new Date();
+  el('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  el('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+}
+time();setInterval(time,15000);
+el('switch').onclick=()=>{
+  const alt=document.querySelector('.wall').classList.toggle('other');
+  el('wallpaper').href=alt?'night.webp':'skyline.webp';
+  el('wallpaper').download=alt?'Foxya-Night.webp':'Foxya-City.webp';
+};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  const item=el(b.dataset.copy);
+  try{await navigator.clipboard.writeText(item.textContent);el('copied').textContent=b.dataset.copy==='hash'?'SHA-256 скопирован':'Команда скопирована'}
+  catch{const range=document.createRange();range.selectNodeContents(item);getSelection().removeAllRanges();getSelection().addRange(range);el('copied').textContent='Текст выделен. Скопируй его вручную.'}
+});
+const motion=el('motion'), root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function setStill(still){
+  root.toggleAttribute('data-still',still);
+  motion.title=still?'Включить анимацию':'Остановить анимацию';
+  motion.setAttribute('aria-label',motion.title);
+  motion.querySelector('use').setAttribute('href',still?'#play':'#pause');
+}
+let paused=false;
+try{paused=localStorage.getItem('foxya-still')==='1'}catch{}
+setStill(paused||reduce.matches);
+motion.onclick=()=>{
+  paused=!root.hasAttribute('data-still');setStill(paused);
+  try{localStorage.setItem('foxya-still',paused?'1':'0')}catch{}
+};
+reduce.addEventListener('change',()=>setStill(paused||reduce.matches));
+const reveal=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){
+  item.target.classList.add('entered');reveal.unobserve(item.target);
+}}),{threshold:.12});
+document.querySelectorAll('article,.get,.answers').forEach(node=>reveal.observe(node));
+</script>
+</body></html>
