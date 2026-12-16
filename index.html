@@ -8,7 +8,7 @@
 <meta name="description" content="Браузер Foxya для Windows. Открывайте два сайта рядом, подключайте свою VPN-подписку и переносите вкладки между компьютерами.">
 <link rel="icon" href="foxya.png" type="image/png">
 <link rel="preload" as="image" href="night.webp">
-<link rel="stylesheet" href="neon.css">
+<link rel="stylesheet" href="neon.css?v=window">
 <script defer src="fox.js"></script>
 </head>
 <body id="top">
@@ -18,11 +18,7 @@
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></symbol>
 <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-<symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
-<symbol id="tabs" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 4v16"/></symbol>
 <symbol id="sync" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6m6 4a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></symbol>
-<symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m5 21 10-11 7 7"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z"/></symbol>
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
@@ -73,16 +69,11 @@
 </div>
 <div class="stage" id="preview">
 <i data-perch class="p1"></i>
-<div class="mock">
-<div class="tabrow" aria-hidden="true"><div><img src="foxya.png" width="18" height="18" alt="">Новая вкладка<span>×</span></div><svg><use href="#plus"/></svg><span class="winctl">─　 ▢　 ×</span></div>
-<div class="toolbar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-1 6M20 4v7h-7"/></svg><div><svg><use href="#shield"/></svg>foxya://home <span>☆</span></div><span class="vpn">VPN</span><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div>
-<div class="wall">
-<time id="clock"></time><span id="date"></span>
-<div class="walldock">
-<button id="switch"><svg><use href="#pic"/></svg>Сменить фон</button>
-<a id="wallpaper" href="skyline.webp" download="Foxya-City.webp" title="Скачать обои" aria-label="Скачать обои"><svg><use href="#down"/></svg></a>
+<div class="browser-shot">
+  <img src="foxya-window.png" width="1329" height="880" fetchpriority="high"
+       alt="Новая вкладка Foxya с поиском, часами, погодой и панелью быстрого доступа">
 </div>
-</div></div></div>
+</div>
 </section>
 <section class="wrap features" id="features">
 <h2>Что умеет <em>Foxya</em></h2>
@@ -194,17 +185,6 @@ function fragment(){
 }
 addEventListener('hashchange',fragment);fragment();
 document.querySelectorAll('a[href="#check"], a[href="#privacy"]').forEach(a=>a.onclick=()=>{el(a.hash.slice(1)).open=true});
-function time(){
-  const d=new Date();
-  el('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-  el('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
-}
-time();setInterval(time,15000);
-el('switch').onclick=()=>{
-  const alt=document.querySelector('.wall').classList.toggle('other');
-  el('wallpaper').href=alt?'night.webp':'skyline.webp';
-  el('wallpaper').download=alt?'Foxya-Night.webp':'Foxya-City.webp';
-};
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
   const item=el(b.dataset.copy);
   try{await navigator.clipboard.writeText(item.textContent);el('copied').textContent=b.dataset.copy==='hash'?'SHA-256 скопирован':'Команда скопирована'}

@@ -14,7 +14,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #af
 svg{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{width:min(88%,1216px);margin-inline:auto}
 header{position:sticky;top:0;z-index:30;background:#0b051bee;backdrop-filter:blur(20px);box-shadow:0 1px #bc9cff1c}
-.bar,.brand,nav,nav summary,nav>a,.tools,.small-dl,.cta,.support,footer,.tabrow,.tabrow div,.toolbar,.toolbar div,.walldock,.walldock>*{display:flex;align-items:center}
+.bar,.brand,nav,nav summary,nav>a,.tools,.small-dl,.cta,.support,footer{display:flex;align-items:center}
 .bar{height:78px;justify-content:space-between}
 .brand{font:700 25px/1 var(--display);letter-spacing:-1.3px;gap:10px}
 nav{gap:clamp(20px,3vw,48px);font-size:15px;font-weight:500;position:relative}
@@ -57,24 +57,21 @@ aside{font-size:14px;color:#d7c6ec;margin:16px auto 0;min-height:21px;padding-in
 .stage{position:relative;width:min(74%,1040px);margin:clamp(68px,5.2vw,91px) auto 0}
 [data-perch]{display:block;position:absolute;top:0;height:0;width:0;pointer-events:none}
 .p1{left:80%}.p2{left:32%}.p3{left:73%}.p-vpn{display:none}.p4,.p5{left:50%}
-.mock{overflow:hidden;text-align:left;background:#1f1437;border-radius:21px 21px 0 0;box-shadow:0 0 0 1px #cca5ff96,0 0 0 6px #cca5ff1f,0 0 58px #7f23e54f,0 -10px 25px #10091b55;font:14px golos-text,sans-serif}
-.tabrow{height:47px;gap:16px;padding:7px 22px 0 10px;color:#e5ddf6}
-.tabrow div{background:#35244e;height:100%;gap:10px;width:235px;padding:0 16px;border-radius:12px 12px 0 0}
-.tabrow span{margin-left:auto;font-size:18px}
-.tabrow .winctl{font-size:16px;word-spacing:6px;padding-bottom:7px}
-.toolbar{padding:9px 18px;gap:16px;background:#35244e;color:#e2d9f6}
-.toolbar div{flex:1;background:#1b112e;border-radius:30px;gap:10px;padding:0 14px;height:34px;color:#d0c6e2}
-.toolbar div span{margin-left:auto;font-size:22px}
-.vpn{font-size:12px;color:#e3cdff;border:1px solid #a87bef;border-radius:6px;padding:3px 7px;font-weight:600}
-.wall{position:relative;height:clamp(280px,25vw,390px);background:#20103e url(skyline.webp) center 42%/cover;display:flex;flex-direction:column;justify-content:center;padding-left:9%;isolation:isolate}
-.wall:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#1307308f,#4c09a644,#5d00bf38);z-index:-1}
-.wall.other{background-image:url(night.webp);background-position:center 73%}
-.wall time{font:500 clamp(54px,6.1vw,88px)/1.15 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-#date{margin:6px 0 25px;font-size:18px;}
-#date::first-letter{text-transform:uppercase}
-.walldock{position:absolute;right:20px;bottom:18px;gap:7px}
-.walldock>*{padding:0 15px;height:42px;gap:9px;border-radius:24px;background:#100921d9;backdrop-filter:blur(10px)}
-.walldock>a{padding:0 12px}
+/* Show only the Foxya window inside the original 1329 × 880 screen capture. */
+.browser-shot{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:1292 / 842;
+  border-radius:2.4% / 3.68%;
+}
+.browser-shot img{
+  display:block;
+  position:absolute;
+  width:calc(100% * 1329 / 1292);
+  height:auto;
+  left:calc(-100% * 19 / 1292);
+  top:calc(-100% * 13 / 842);
+}
 .features,.install,.faq{padding-block:clamp(85px,8.6vw,146px)}
 h2,h3{font-family:var(--display);line-height:1.16;font-weight:600;margin:0}
 h2{font-size:clamp(36px,4.2vw,65px);letter-spacing:-.045em}
@@ -178,10 +175,6 @@ details[open] p,.fly{animation:appear .28s var(--ease)}
   h1{width:78vw;margin-top:22px}.intro p{font-size:17px;line-height:1.45;max-width:91%;margin:20px auto 25px}
   .kicker{font-size:11px;gap:12px;letter-spacing:.2em}.kicker:before,.kicker:after{width:24px}
   .scene{background-size:100% 100%,100% 100%,100% 80%;background-position:center,center,center bottom;background-color:#07041e}
-  .tabrow{font-size:12px;height:36px;gap:10px;padding:5px 10px 0 6px}.tabrow div{width:53%;padding:0 8px;gap:6px}.tabrow .winctl{font-size:12px;word-spacing:0}
-  .toolbar{padding:6px 10px;gap:9px;font-size:11px}.toolbar div{height:29px;font-size:12px;gap:5px;padding:0 9px}.toolbar div span{font-size:15px}.vpn{font-size:10px;padding:2px 4px}
-  .wall{height:242px;background-position:60% center;padding-left:6%}.wall time{font-size:43px}#date{font-size:14px}.walldock{right:10px;bottom:10px;font-size:13px}
-  .mock{border-radius:14px 14px 0 0;box-shadow:0 0 0 1px #cca5ff96,0 0 0 4px #cca5ff1f}
   .features,.install,.faq{padding-block:74px}
   h2{font-size:clamp(26px,6.9vw,36px)}h3{font-size:22px}.features h2{margin-bottom:80px}
   .p-vpn{display:block;left:71%}.p3{left:29%}
@@ -198,7 +191,7 @@ details[open] p,.fly{animation:appear .28s var(--ease)}
   aside{font-size:13px}.stage{margin-top:87px}.scene{background-size:100% 100%,100% 100%,100% 82%}
   .sheet{height:49%}.notes div{padding:16px}
 }
-@media(max-width:365px){.small-dl{padding-inline:10px}#motion{width:30px;height:30px}.tools{gap:3px}.toolbar>svg:nth-child(2){display:none}.cta{font-size:15px}.p1{left:72%}}
+@media(max-width:365px){.small-dl{padding-inline:10px}#motion{width:30px;height:30px}.tools{gap:3px}.cta{font-size:15px}.p1{left:72%}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}#motion{display:none}}
 aside{white-space:pre-line}
 #split,#vpn{display:flex;flex-direction:column}
