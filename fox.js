@@ -45,8 +45,15 @@
           <path fill="none" stroke="#f4cbff" stroke-width="1.1" d="M-15-67 Q-5-65 14-67 Q34-69 36-52"/>
         </g></g>
         <g class="near" fill="url(#fy-hide)"></g>
+        <g class="haunch" opacity="0">
+          <path fill="url(#fy-hide)" d="M5-11 Q19-2 12 13 Q9 21 3 21 H-15 Q-27 21-24 10 Q-21 1-13-3 Q-8-12 5-11Z"/>
+          <path fill="#422082" d="M-23 13 Q-15 18-3 15 L-7 18 Q2 18 10 14 L5 20 H-15 Q-21 20-23 13Z"/>
+          <path fill="#d9c6ff" d="M-14-2 Q-6-15 4-10 L9-5 L0-7 L-4-5 L-3-7Z"/>
+          <path fill="#61f7ff" d="M4-4 L7-1 1 7 2 2Z"/>
+        </g>
+        <g class="tail-front" opacity="0"></g>
         <g class="head"><g class="look">
-          <path class="far-ear" fill="#713add" d="M-57-79 Q-57-88-54-95 L-42-78Z"/>
+          <g class="far-ear"><path fill="#713add" d="M-57-79 Q-57-88-54-95 L-42-78Z"/><path stroke="#b073fa" fill="none" stroke-width="1" d="M-56-82Q-57-88-54-95"/></g>
           <path fill="url(#fy-hide)" d="M-77-64 L-64-70 Q-57-83-45-83 L-36-79 L-26-70 L-33-71 L-24-61 L-33-63 L-29-58 L-41-60 Q-50-56-60-59 L-74-60Z"/>
           <path fill="#f3edff" d="M-76-64 L-63-70 Q-57-83-46-83 L-38-76 L-46-77 L-54-72 L-62-69Z"/>
           <g class="ear">
@@ -54,15 +61,19 @@
             <path fill="#34136f" d="M-48-80 L-38-95 L-41-78Z"/>
             <path fill="#ff6af6" d="M-46-80 L-40-90 L-43-80Z"/>
           </g>
-          <path stroke="#b073fa" fill="none" stroke-width="1" d="M-77-64L-64-70M-56-82Q-57-88-54-95"/><path fill="#fff" d="M-73-61 L-52-68 L-44-67 L-48-69 L-35-65 L-40-65 L-32-60 L-45-61 L-42-59 L-54-60 L-49-58 L-73-60Z"/>
-          <path fill="#23134e" d="M-62-71 L-53-74 L-44-73 L-51-72 L-58-69Z"/>
+          <path stroke="#b073fa" fill="none" stroke-width="1" d="M-77-64L-64-70"/><path fill="#fff" d="M-73-61 L-52-68 L-44-67 L-48-69 L-35-65 L-40-65 L-32-60 L-45-61 L-42-59 L-54-60 L-49-58 L-73-60Z"/>
+          <path class="brow" fill="#23134e" d="M-62-71 L-53-74 L-44-73 L-51-72 L-58-69Z"/>
+          <path class="lid" opacity="0" fill="#311650" d="M-62-72 Q-57-67-49-72 Q-56-64-62-72Z"/>
           <g class="eye"><path fill="#47eefe" d="M-60-71 L-52-73 L-54-69 Q-58-68-60-71Z"/><path fill="#251049" d="M-58-71.5 L-56-72 L-56.6-69Z"/><circle fill="#fff" cx="-57.3" cy="-71" r=".69"/></g>
           <path fill="#190c3f" d="M-77-64 Q-76-66-71-65 L-74-60Z M-74-61 L-58-63 L-63-61Z"/>
           <path fill="#6835c3" d="M-49-70 L-37-72 L-34-69 L-40-70Z"/>
           <path fill="#6efaff" d="M-47-72 L-40-73 -38-72Z"/>
         </g></g>
       </g>
-    </svg><button class="fox-play" type="button" aria-label="Поиграть с лисичкой" title="Поиграть с лисичкой"></button>`;
+      <g class="dream" opacity="0" fill="none" stroke="#f8e6ff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-3-3H3L-3 3H3"/><path d="M-3-3H3L-3 3H3"/>
+      </g>
+    </svg><button class="fox-play" type="button" aria-label="Поиграть с лисичкой"></button>`;
   document.body.append(layer);
   const part = name => layer.querySelector(name);
   const fox = part('svg'), pad = part('.pad'), pose = part('.pose');
@@ -105,9 +116,116 @@
   const transform = (el,value) => el.setAttribute('transform',value);
   const position = (x,y) => `translate(${round(x)} ${round(y)})`;
 
-  // Tail: bend all layers around the same flexible spine. Delay grows towards the tip.
-  const fur = [...part('.tuft').querySelectorAll('path')].map(path => {
+  // Number of milliseconds spent settling into each pose. A new transition
+  // always starts at the last displayed joint angles, even after a short hover.
+  const SIT_MS=1020, LIE_MS=1700, RISE_MS=1120;
+  const neutral=()=>({sit:0,lie:0,chin:0,curl:0,lids:0,perk:0});
+  const rest=neutral();
+  let started=0,until=0,wakeFrom,hovered=false,keyboardFocus=false;
+  let napNext=true;
+  const between=(a,b)=>mix(a,b,Math.random());
+  const ramp=(t,start,end)=>smooth((t-start)/(end-start));
+  const state=()=>layer.dataset.pose;
+  function setPose(pose,now,delay=0){
+    layer.dataset.pose=pose;
+    started=now;
+    until=now+delay;
+    const label=pose==='sleeping'?'Разбудить лисичку':pose==='sitting'?'Позвать лисичку':'Поиграть с лисичкой';
+    play.setAttribute('aria-label',label);
+  }
+  function stand(now,first=false){
+    Object.assign(rest,neutral());
+    setPose('awake',now,first?between(4200,5600):between(7000,12500));
+  }
+  function wake(now){
+    if(still||flight||!['sitting','sleeping'].includes(state()))return;
+    wakeFrom={...rest};
+    setPose('waking',now,wakeFrom.lie>.1?RISE_MS:620);
+    blinkAt=now/1000+between(1.4,2.4);
+    request();
+  }
+  function rise(t,from){
+    // Eyes and ears react before the chin lifts. Front paws then push up,
+    // followed by the hind legs. The tail uncurls independently.
+    const lead=from.lie>.1;
+    rest.lids=from.lids*(1-ramp(t,0,.13));
+    rest.chin=from.chin*(1-ramp(t,.025,.32));
+    rest.curl=from.curl*(1-ramp(t,.055,.59));
+    rest.lie=from.lie*(1-ramp(t,.14,.67));
+    rest.sit=from.sit*(1-ramp(t,lead?.54:.04,.95));
+    rest.perk=sin(pi*ramp(t,0,.57))*Math.max(from.lids,from.sit*.48);
+  }
+  function updatePosture(now){
+    if(still||entrance)return;
+    if(flight){
+      if(flight.rest)rise((now-flight.started)/flight.rise,flight.rest);
+      return;
+    }
+    const age=now-started;
+    if(state()==='awake'){
+      if(now<until||hovered||keyboardFocus)return;
+      setPose('sitting',now,SIT_MS+between(3400,5000));
+    }else if(state()==='sitting'){
+      rest.sit=smooth(age/SIT_MS);
+      if(now>=until){
+        if(!napNext){napNext=true;wake(now);return}
+        setPose('sleeping',now,LIE_MS+between(13500,21200));
+        napNext=Math.random()>.43;
+      }
+    }else if(state()==='sleeping'){
+      const t=age/LIE_MS;
+      rest.lie=ramp(t,0,.68);
+      rest.curl=ramp(t,.12,.87);
+      rest.chin=ramp(t,.36,.95);
+      rest.lids=ramp(t,.64,.98);
+      if(now>=until)wake(now);
+    }else if(state()==='waking'){
+      if(now>=until)stand(now);
+      else rise(age/(until-started),wakeFrom);
+    }
+  }
+
+
+  // Four profiles of the brush. The tip swings towards the viewer before
+  // coming around to the front paws. Preserve the same silhouette and markings.
+  const tailKeys=[
+    [
+      'M15-31 Q34-33 48-21 Q62-11 78-16 L74-13 Q84-12 94-22 Q89-3 66-2 L70-1 Q48 2 33-9 L36-4 Q24-6 21-14 Q18-19 13-16Z',
+      'M19-24 Q35-24 46-14 Q59-6 74-8 Q57-5 47-10 Q56-5 72-4 L66-2 L70-1 Q48 2 33-9 L36-4 Q24-6 21-14Z',
+      'M21-31 Q33-31 45-23 Q59-11 68-15 Q56-13 48-19 L51-16 Q41-24 21-31',
+      'M39-22 L46-18 52-17 58-14 54-14 49-16 43-17Z',
+      'M54-17 Q66-12 78-16 L74-13 Q84-12 94-22 Q89-5 66-2 L71-5 Q60-4 55-8 L65-9 58-12 67-12Z',
+      'M67-15 Q86-14 94-22 Q89-13 76-11 L81-13 72-12Z'
+    ],[
+      'M23-30 Q46-33 59-24 Q73-18 77-11 L74-13 Q75-8 71-4 Q60-1 48-5 L51-2 Q43-4 34-12 L36-8 Q29-12 29-19 Q29-22 23-22Z',
+      'M33-24 Q51-22 57-13 Q62-8 74-11 Q66-6 55-12 Q60-7 64-5 L48-5 L51-2 Q43-4 34-12 L36-8 Q29-12 29-19Z',
+      'M30-30 Q45-30 56-24 Q64-23 70-19 Q60-19 55-21 L58-18 Q46-26 30-30',
+      'M48-22 L54-19 60-19 62-16 58-17 55-17 52-18Z',
+      'M58-20 Q70-20 77-11 L74-13 Q75-7 71-4 Q56 0 48-5 L54-5 Q50-7 47-13 L55-10 52-17 59-14Z',
+      'M74-11 Q75-7 71-4 Q64-2 59-4 L62-5 61-6Z'
+    ],[
+      'M26-30 Q45-34 56-23 Q66-13 58-7 L60-8 Q55-1 35-2 Q30-4 34-14 L31-11 Q28-21 39-21 L35-23 Q40-23 36-25 Q34-27 26-25Z',
+      'M46-29 Q57-23 58-18 Q60-12 54-9 Q58-13 51-18 Q56-9 46-5 L40-3 L36-3 Q30-7 35-14 L32-12 Q32-20 40-21Z',
+      'M30-30 Q44-32 52-26 Q59-19 59-13 Q60-19 54-24 L56-19 Q50-27 30-30',
+      'M48-26 L55-22 55-20 58-15 56-18 53-22 50-23Z',
+      'M57-17 Q63-12 58-7 L60-8 Q55-1 35-2 Q30-4 34-14 L31-11 Q28-21 39-21 L36-17 48-20 45-15Z',
+      'M51-9 Q44-3 35-2 Q39-6 42-9 L42-7 47-10Z'
+    ],[
+      'M26-32 Q48-33 53-17 Q58-2 12-1 L16 0 Q-19 0 -45-8 Q-36-8 -21-16 L-25-16 Q-11-21 18-18 L15-21 Q26-19 31-22 Q35-26 25-26Z',
+      'M49-22 Q54-11 42-8 Q29-5 8-7 Q27-4 39-7 Q29-3 -2-3 L7-1 L-3-1 Q-26-2 -40-7 L-29-6 Q-21-9 16-11Z',
+      'M33-31 Q53-31 52-15 Q49-6 32-7 Q48-7 48-16 L45-13 Q48-25 33-31',
+      'M47-20 L46-16 40-13 32-12 38-15 41-15 45-20Z',
+      'M0-1 Q-6-2 -17-2 L-12-2 Q-24-2 -45-8 Q-36-8 -21-16 L-25-16 Q-14-20 -2-18 L-11-13 0-14 -7-9Z',
+      'M-19-3 Q-37-4 -45-8 Q-37-5 -24-6 L-28-5 -22-6Z'
+    ]
+  ];
+  const tailFront=part('.tail-front');
+  const fur = [...part('.tuft').querySelectorAll('path')].map((path,index) => {
     const tokens = path.getAttribute('d').match(/[MLQZ]|-?\d+(?:\.\d+)?/g);
+    const keys=tailKeys.map(profile=>profile[index].match(/-?\d+(?:\.\d+)?/g).map(Number));
+    const overlay=document.createElementNS(fox.namespaceURI,'path');
+    overlay.setAttribute('fill',path.getAttribute('fill'));
+    tailFront.append(overlay);
     const points=[];
     for(let i=0; i<tokens.length;) {
       if(isNaN(tokens[i])) {i++; continue;}
@@ -115,8 +233,46 @@
       points.push({i,x,y,w:clamp((x-25)/81)});
       i+=2;
     }
-    return {path,tokens,points};
+    return {path,overlay,tokens,points,keys};
   });
+  function tailAt(t,dip,load,flying,breath){
+    const {sit,curl,lie}=rest;
+    const wag=still?0:8*sin(t*1.91)+interest*8*sin(t*7.7)+sin(t*3);
+    const sweep=(-9+wag-flying*20-load*9)*pi/180;
+    const ca=Math.cos(sweep),sa=sin(sweep);
+    const first=ramp(curl,0,.53),last=ramp(curl,.50,1);
+    const turn=4*first*(1-first);
+    const front=ramp(curl,.33,.51);
+    tail.setAttribute('opacity',front<1?1:0);
+    tailFront.setAttribute('opacity',round(front));
+    for(const {tokens,path,overlay,points,keys:[a,mid,b,c]} of fur){
+      let j=0;
+      for(const {i,x,y,w} of points){
+        const wave=sin(t*2.32-w*2.35)+interest*sin(t*7.7-w*2.7)*.5;
+        const dx=x-26-w*w*(2*wave+load*4);
+        const dy=y+54+w*w*(wave*12-6+flying*6);
+        const baseX=26+dx*ca-dy*sa,baseY=dip-54+dx*sa+dy*ca;
+        if(!sit){
+          tokens[i]=round(baseX);
+          tokens[i+1]=round(baseY);
+          continue;
+        }
+        // Keep the underside on the ledge. Only the free end sways.
+        const wagTip=w*w*w*(1-first);
+        const lift=(.5+.5*sin(t*2.43-w*1.6))*6+interest*4;
+        const tx=mix(mix(mix(a[j]+10*lie,b[j],first),mid[j],turn),c[j],last);
+        const ty=mix(mix(mix(a[j+1],b[j+1],first),mid[j+1],turn),c[j+1],last);
+        tokens[i]=round(mix(baseX,tx-wagTip*lift*.37,sit));
+        tokens[i+1]=round(mix(baseY,ty-wagTip*lift+breath*last*.38*clamp(-ty/18),sit));
+        j+=2;
+      }
+      const d=tokens.join(' ');
+      if(front<1)path.setAttribute('d',d);
+      if(front>0)overlay.setAttribute('d',d);
+    }
+  }
+
+
   const sparks = [];
   for(let i=0;i<11;i++){
     const dot = document.createElementNS(fox.namespaceURI,'path');
@@ -146,13 +302,34 @@
 
   // Shoulder/hip, elbow/knee, wrist/hock, toes. The four paws reach and land
   // at slightly different times. Grounded paws never move with the chest.
-  function legsAt(bend,air,angle,step,cycle,leap){
+  function legsAt(bend,air,angle,step,cycle,leap,body){
     for(const {front,near,links} of legs){
       const offset=near?0:front?-9:9;
       const dip=bend*(front?1:.87);
       const joints=front
         ? [-22+offset*.55,-54+dip, -18+offset+dip*.76,-32+dip*.68, -26+offset,-11, -26+offset,-3]
         : [23+offset*.5,-54+dip, 14+offset-dip*.89,-31+dip*.64, 31+offset,-16+dip*.34, 26+offset,-3];
+      const {sit,lie}=rest;
+      if(sit){
+        const {hipX,hipY,shoulderX,shoulderY}=body;
+        if(front){
+          // Relax the wrists, extend each paw in turn, then lower the chin.
+          const extend=ramp(lie,near?.46:0,near?.98:.49);
+          joints[0]=shoulderX+offset*.55;
+          joints[1]=shoulderY;
+          joints[2]=mix(joints[2],mix(-21,-12,lie)+offset*.56,sit);
+          joints[3]=mix(joints[3],mix(-30,-6,lie),sit);
+          joints[4]=mix(-26,-47,extend)+offset;
+          joints[5]=mix(-11,-4,extend)-3*sin(extend*pi);
+          joints[6]=mix(-26,-61,extend)+offset;
+          joints[7]=-3-3*sin(extend*pi);
+        }else{
+          joints[0]=hipX+offset*.5;
+          joints[1]=hipY;
+          const fold=[hipX-19+offset*.3,-13,hipX+5+offset*.4,-5,hipX-20-offset*.38,-3];
+          for(let j=2;j<8;j++)joints[j]=mix(joints[j],fold[j-2],sit);
+        }
+      }
       const lift=front ? .025 : .115, down=front ? .955 : .999;
       const t=clamp((air-lift-(near?0:.026))/(down-lift));
       const reach=sin(t*pi)*(near?1:.81);
@@ -182,9 +359,41 @@
     }
   }
 
+  // Rotate the spine around the hindquarters. During a sit the shoulders
+  // stay high, then pivot down as the elbows bend to lie on the ledge.
+  const haunch=part('.haunch'),lid=part('.lid'),brow=part('.brow');
+  const dream=part('.dream'),marks=[...dream.querySelectorAll('path')];
+  function spine(dip,breath){
+    const {sit,lie}=rest;
+    const hipX=mix(23,15+10*lie,sit);
+    const hipY=mix(-54+dip,-21-lie+breath*.35,sit);
+    const angle=(44-47*lie)*sit;
+    const width=1-.145*lie;
+    const c=Math.cos(angle*pi/180),s=sin(angle*pi/180);
+    transform(torso,position(hipX,hipY)+` rotate(${round(angle)}) scale(1 ${round(width)}) translate(-23 54)`);
+    const fold=ramp(sit,.16,.99);
+    transform(haunch,position(hipX,hipY)+` scale(${round(.38+fold*.62)} ${round(.75+fold*.25)})`);
+    haunch.setAttribute('opacity',round(ramp(sit,.14,.42)));
+    return {
+      hipX,hipY,
+      shoulderX:hipX-45*c,shoulderY:hipY-45*s,
+      neckX:hipX-62*c+10*width*s,neckY:hipY-62*s-10*width*c
+    };
+  }
+  function dreaming(t,amount){
+    dream.setAttribute('opacity',amount);
+    if(!amount)return;
+    marks.forEach((mark,i)=>{
+      const phase=(t/3.3+i/2)%1;
+      const x=-65+6*sin(phase*pi*1.4),y=-36-28*phase;
+      transform(mark,position(x,y)+` rotate(${round(-10-9*sin(phase*pi*2))}) scale(${round(.54+phase*.6)})`);
+      mark.setAttribute('opacity',round(.9*sin(phase*pi)**1.4));
+    });
+  }
   let gaze=0,interest=0,mouse=null,blinkAt=1.75,blinkTime=0;
   function drawFox({now,dt,p,air=0,load=0,angle=0,step=0,cycle=0,joy=false,land=2}){
-    const t=now/1000, flying=sin(pi*air), stillTime=still?0:t;
+    const t=still?0:now/1000, flying=sin(pi*air);
+    const {sit,lie,chin,lids,perk}=rest;
     let desired=0,nearby=0;
     if(mouse && !still && t-mouse.time<3.2) {
       const dx=mouse.x-p.x,dy=mouse.y+scrollY-p.y+66*p.s;
@@ -194,37 +403,37 @@
     const damp=1-Math.exp(-dt/120);
     gaze=mix(gaze,desired*nearby,damp);
     interest=mix(interest,nearby,damp);
-    const b=still?0:sin(t*2.35)*.86+sin(t*1.16)*.36;
-    const dip=load*12+b*(1-flying)+step*2.7*sin(cycle*2);
+    const breath=still?0:mix(sin(t*2.35)*.86+sin(t*1.16)*.36,sin(t*1.9)*1.6-sin(t*3.8)*.21,lie);
+    const dip=load*12+breath*(1-flying)+step*2.7*sin(cycle*2);
     const twitch=still?0:Math.pow(Math.max(0,sin(t*1.44)),17)*sin(21*t);
     const tilt=still?0:2.4*sin(t*1.4)+gaze*12+interest*5+4*Math.pow(Math.max(0,sin(t*.9)),8);
     rotate(pose,round(angle),0,-46);
-    transform(torso,position(0,dip));
-    transform(head,position(-interest*2,dip-2*interest+b*.55)+` rotate(${round(tilt+load*9-angle*.37-flying*4)} -39 -64)`);
-    rotate(ear,round(twitch*14+flying*29+interest*4+b*2),-46,-78);
-    rotate(otherEar,round(-twitch*9+flying*24-interest*7),-54,-80);
-    if(!still && t>blinkAt){
+    const body=spine(dip,breath);
+    const headX=body.neckX+39-2*interest*(1-chin)+chin*2;
+    const headY=body.neckY+64+(breath*.55-2*interest)*(1-chin)+15.4*chin-2.2*perk;
+    const nod=mix(tilt+load*9-angle*.37-flying*4+sit*4, -2.6+breath*.18,chin)+5*perk;
+    transform(head,position(headX,headY)+` rotate(${round(nod)} -39 -64)`);
+    const droop=chin*(1-perk);
+    rotate(ear,round(twitch*(14-8*lids)+flying*29+interest*4+breath*1.5+44*droop-15*perk),-46,-78);
+    rotate(otherEar,round(-twitch*(9-6*lids)+flying*24-interest*7+27*droop-10*perk),-54,-80);
+    if(!still && t>blinkAt && !lids){
       blinkTime=t;
       blinkAt=t+(Math.random()<.13?.34:2.4+Math.random()*3.8);
     }
     const blink=still||!blinkTime?0:sin(pi*clamp((t-blinkTime)/.146));
-    transform(eye,`translate(0 -71) scale(1 ${round(1-.98*blink)}) translate(0 71)`);
-    const wag=still?0:8*sin(t*1.91)+interest*8*sin(t*7.7)+sin(t*3);
-    const sweep=-9+wag-flying*20-load*9;
-    transform(tail,position(0,dip)+` rotate(${round(sweep)} 26 -54)`);
-    for(const {tokens,path,points} of fur){
-      for(const {i,x,y,w} of points){
-        const wave=sin(stillTime*2.32-w*2.35)+interest*sin(t*7.7-w*2.7)*.5;
-        tokens[i]=round(x-w*w*(2*wave+load*4));
-        tokens[i+1]=round(y+w*w*(wave*12-6+flying*6));
-      }
-      path.setAttribute('d',tokens.join(' '));
-    }
+    const closed=Math.max(blink,lids);
+    transform(eye,`translate(0 -71) scale(1 ${round(1-.98*closed)}) translate(0 71)`);
+    eye.setAttribute('opacity',round(1-closed));
+    brow.setAttribute('opacity',round(1-closed));
+    lid.setAttribute('opacity',round(closed));
+    dreaming(t,ramp(lids,.5,1));
+    tailAt(t,dip,load,flying,breath);
     const visibility=round(1-clamp(flying*4));
     pad.setAttribute('opacity',visibility);
     shade.setAttribute('opacity',visibility*.75);
-    transform(pad,`scale(${round(1+load*.34)} 1)`);
-    legsAt(dip,air,angle,step,cycle,joy);
+    transform(pad,`scale(${round(1+load*.34+lie*.6+sit*.15)} 1)`);
+    transform(shade,`scale(${round(1+lie*.6+sit*.2)} 1)`);
+    legsAt(dip,air,angle,step,cycle,joy,body);
     impact(land,joy);
   }
 
@@ -233,6 +442,7 @@
   let still=false,dirty=true,firstRun=0,entrance=false,lastPos=null;
   function endFlight(){
     flight=null;
+    stand(performance.now());
     layer.classList.toggle('flying',false);
   }
   function measure(){
@@ -267,7 +477,11 @@
   function put(p){
     lastPos=p;
     fox.style.transform=`translate3d(${round(p.x)}px,${round(p.y)}px,0) scale(${p.s*facing},${p.s})`;
-    play.style.transform=`translate3d(${round(p.x)}px,${round(p.y)}px,0) scale(${p.s})`;
+    // Fit the interactive area to the current silhouette, including the tail.
+    const sx=(1.26-.16*rest.sit-.17*rest.lie)*p.s;
+    const sy=(1.05+.03*rest.sit-.64*rest.lie)*p.s;
+    const shift=(14-23*rest.lie)*facing*p.s;
+    play.style.transform=`translate3d(${round(p.x+shift)}px,${round(p.y)}px,0) scale(${sx},${sy})`;
   }
   function jump(to,now,joy=false){
     const from=lastPos||points[current],goal=points[to];
@@ -277,7 +491,10 @@
     const drift=flight?.air||0;
     const height=joy?Math.min(126,65*scale):Math.min(156*scale,48*scale+Math.abs(dx)*.105);
     const lift=(Math.sqrt(height)+Math.sqrt(height+Math.abs(dy)))**2;
-    flight={from,to,started:now,load:drift?0:joy?172:118,joy,drift,lift,
+    const rise=rest.sit?160+rest.lie*160:0;
+    setPose('jumping',now);
+    flight={from,to,started:now,load:rise+(drift?0:joy?172:118),joy,drift,lift,
+      rest:rise?{...rest}:null,rise,
       duration:joy?530:Math.min(810,370+dist*.38)};
     entrance=false;
     // Keep keyboard focus while the fox is airborne. The click handler guards repeats.
@@ -298,7 +515,8 @@
     }
     const dt=Math.max(0,Math.min(100,now-previous));
     let p=points[current];
-    if(!flight && !entrance && !moved && !still && dt<1000/32){request();return;}
+    const moving=now-started<(state()==='sleeping'?LIE_MS:RISE_MS);
+    if(!flight && !entrance && !moving && !moved && !still && dt<1000/32){request();return;}
     const frameData={now,dt};
     if(flight){
       const f=flight,goal=points[f.to],elapsed=now-f.started-f.load;
@@ -326,6 +544,7 @@
       frameData.step=(1-smooth((k-.76)/.24))*.88;
       if(k===1)entrance=false;
     }
+    updatePosture(now);
     put(p);
     const visible=p.y-scrollY>-10 && p.y-scrollY<innerHeight+130*p.s;
     if(visible||moved||still)drawFox({...frameData,p});
@@ -345,13 +564,32 @@
     if(!still||!wasStill)current=destination();
     facing=points[current].x>=innerWidth/2||current===0?1:-1;
     firstRun=performance.now();
+    stand(firstRun,initial);
     entrance=initial&&!still&&!current;
     previous=firstRun-100;
     lastPos=null;
     frame(firstRun);
   }
+  play.addEventListener('pointerenter',ev=>{
+    if(ev.pointerType==='touch'||still)return;
+    hovered=true;
+    wake(performance.now());
+  });
+  function releaseAttention(){
+    if(state()==='awake')until=Math.max(until,performance.now()+3600);
+  }
+  play.addEventListener('pointerleave',()=>{
+    hovered=false;
+    releaseAttention();
+  });
+  play.addEventListener('focus',()=>{
+    keyboardFocus=play.matches(':focus-visible');
+    if(keyboardFocus)wake(performance.now());
+  });
+  play.addEventListener('blur',()=>{keyboardFocus=false;releaseAttention()});
   play.addEventListener('click',()=>{
     if(!still && !flight && points.length){
+      if(state()!=='awake'){wake(performance.now());return}
       jump(current,performance.now(),true);
       request();
     }
@@ -366,7 +604,7 @@
   },{passive:true});
   document.addEventListener('pointerleave',()=>{mouse=null});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){cancelAnimationFrame(raf);raf=0;}
+    if(document.hidden){cancelAnimationFrame(raf);raf=0;hovered=false;mouse=null;}
     else reset();
   });
   window.addEventListener('resize',realign);
